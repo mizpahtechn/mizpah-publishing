@@ -179,3 +179,17 @@ button,.btn,.button,a.btn{touch-action:manipulation}
   .btn,.button,button.btn{max-width:100%;white-space:normal;text-align:center}
   .top{font-size:11px!important}
 }
+
+/* Larger, easier-to-tap Publishing navigation */
+.links{gap:clamp(14px,1.8vw,26px)!important}
+.links a,header nav.links a{font-size:15px!important;font-weight:750!important;min-height:48px;padding:8px 2px!important;line-height:1.35}
+.pub-menu-toggle{min-height:48px!important;padding:0 19px!important;font-size:16px!important;font-weight:800!important}
+@media(max-width:760px){
+ .links,header nav.links{gap:4px!important;padding:12px 0 8px!important}
+ .links a,header nav.links a{font-size:17px!important;min-height:50px;padding:11px 12px!important;line-height:1.4}
+ .pub-menu-toggle{min-height:50px!important;padding:0 20px!important;font-size:17px!important}
+}
+@media(max-width:420px){
+ .links a,header nav.links a{font-size:16px!important;min-height:48px}
+ .pub-menu-toggle{font-size:16px!important}
+}

@@ -28,6 +28,9 @@ body{background:var(--hm-cream)!important;color:var(--hm-ink)}
 
 
 .hm-masthead .hm-shell{min-height:104px}
+.hm-pub-logo{display:block;flex:0 1 250px;width:clamp(150px,22vw,250px);line-height:0}
+.hm-pub-logo img{display:block;width:100%;height:auto;max-height:82px;object-fit:contain;object-position:left center}
+@media(max-width:760px){.hm-pub-logo{width:clamp(150px,42vw,220px);flex-basis:180px}.hm-pub-logo img{max-height:68px}}
 @media(max-width:760px){.hm-masthead .hm-shell{min-height:0;padding-top:12px;padding-bottom:12px;align-items:center;flex-wrap:wrap}.hm-masthead nav{width:100%;justify-content:center;gap:12px 18px}}
 @media(max-width:420px){.hm-masthead nav a{font-size:11px}}
 .hm-masthead nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap}

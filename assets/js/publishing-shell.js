@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const links=[['Home','/index.html'],['Books & Guides','/digital-library.html'],['Poultry Series','/poultry-hatchery-knowledge-series.html'],['Academy','/academy.html'],['My Library','/knowledge-library.html']];
+if(!document.getElementById('pub-logo-styles')){const style=document.createElement('style');style.id='pub-logo-styles';style.textContent='.pub-logo{display:block;flex:0 1 190px;width:clamp(135px,18vw,190px);line-height:0}.pub-logo img{display:block;width:100%;height:auto;max-height:70px;object-fit:contain;object-position:left center}@media(max-width:760px){.pub-logo{width:170px;flex-basis:170px}.pub-logo img{max-height:62px}}';document.head.append(style);}\nconst links=[['Home','/index.html'],['Books & Guides','/digital-library.html'],['Poultry Series','/poultry-hatchery-knowledge-series.html'],['Academy','/academy.html'],['My Library','/knowledge-library.html']];
 const path=(location.pathname.replace(/\/+$/,'')||'/index.html')==='/'?'/index.html':(location.pathname.replace(/\/+$/,'')||'/index.html');
 const activePath=path.startsWith('/book-')?'/poultry-hatchery-knowledge-series.html':(['/knowledge-product.html','/knowledge-checkout.html'].includes(path)?'/digital-library.html':path==='/academy-course.html'?'/academy.html':path);
 document.querySelectorAll('header.nav:not(.hm-masthead)').forEach((header,index)=>{
@@ -7,6 +7,8 @@ document.querySelectorAll('header.nav:not(.hm-masthead)').forEach((header,index)
  if(!wrap)return;
  const brand=wrap.querySelector('.brand');
  if(brand)brand.remove();
+ let logo=wrap.querySelector('.pub-logo');
+ if(!logo){logo=document.createElement('a');logo.className='pub-logo';logo.href='/index.html';logo.setAttribute('aria-label','Mizpah Publishing House home');logo.innerHTML='<img src="/assets/images/mizpah-publishing-house-logo.webp" alt="Mizpah Publishing House — Knowledge Today, A Better Tomorrow">';wrap.insertBefore(logo,nav||wrap.firstChild);}
  let nav=wrap.querySelector('nav');
  if(!nav){nav=document.createElement('nav');wrap.append(nav);}
  nav.className='links';nav.setAttribute('aria-label','Publishing navigation');

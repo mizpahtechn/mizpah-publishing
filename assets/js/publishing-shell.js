@@ -8,7 +8,7 @@ document.querySelectorAll('header.nav:not(.hm-masthead)').forEach((header,index)
  const brand=wrap.querySelector('.brand');
  if(brand)brand.remove();
  let logo=wrap.querySelector('.pub-logo');
- if(!logo){logo=document.createElement('a');logo.className='pub-logo';logo.href='/index.html';logo.setAttribute('aria-label','Mizpah Publishing House home');logo.innerHTML='<img src="/assets/images/mizpah-publishing-house-logo.webp" alt="Mizpah Publishing House — Knowledge Today, A Better Tomorrow">';wrap.insertBefore(logo,nav||wrap.firstChild);}
+ if(!logo){logo=document.createElement('a');logo.className='pub-logo';logo.href='/index.html';logo.setAttribute('aria-label','Mizpah Publishing House home');logo.innerHTML='<img src="/assets/images/mizpah-publishing-house-logo.webp" alt="Mizpah Publishing House — Knowledge Today, A Better Tomorrow">';wrap.insertBefore(logo,wrap.querySelector('nav')||wrap.firstChild);}
  let nav=wrap.querySelector('nav');
  if(!nav){nav=document.createElement('nav');wrap.append(nav);}
  nav.className='links';nav.setAttribute('aria-label','Publishing navigation');

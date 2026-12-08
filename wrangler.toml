@@ -1,3 +1,3 @@
 name = "mizpah-publishing"
-pages_build_output_dir = "./publishing-site"
+pages_build_output_dir = "."
 compatibility_date = "2026-12-08"

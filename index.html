@@ -110,6 +110,36 @@ body{background:var(--hm-cream)!important;color:var(--hm-ink)}
 @media(max-width:850px){.hm-masthead .hm-shell{min-height:72px}.hm-masthead nav{gap:13px}.hm-hero-grid,.hm-feature-layout{grid-template-columns:1fr}.hm-art{min-height:400px}.hm-feature-visual{min-height:350px}.hm-discover-grid{grid-template-columns:1fr 1fr}.hm-academy-grid{grid-template-columns:1fr}.hm-academy a{justify-self:start}}
 @media(max-width:600px){.hm-top .hm-shell{justify-content:center;min-height:34px}.hm-top .hm-shell span:first-child{display:none}.hm-masthead .hm-shell{align-items:flex-start;flex-direction:column;gap:13px;padding:17px 0}.hm-masthead nav{width:100%;gap:10px 16px}.hm-masthead nav a{font-size:11px}.hm-masthead nav a.hm-nav-cta{padding:9px 12px}.hm-hero{padding:48px 0 44px}.hm-hero h1{font-size:clamp(43px,12vw,58px)}.hm-art{min-height:315px}.hm-cover-main{height:78%;width:47%}.hm-cover-left,.hm-cover-right{height:56%;width:32%}.hm-ribbon .hm-shell{padding:16px 0;gap:12px 20px;font-size:9px}.hm-section-head{align-items:flex-start;flex-direction:column}.hm-feature-visual{min-height:300px}.hm-feature-visual img{width:49%;max-height:270px}.hm-feature-list{grid-template-columns:1fr}.hm-discover-grid{grid-template-columns:1fr}.hm-discover-card{min-height:225px}.hm-account-inner,.hm-footer-main{align-items:flex-start;flex-direction:column}.hm-account a{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.hm-discover-card{transition:none}}
+
+/* Mobile refinements for the Publishing homepage */
+@media(max-width:760px){
+  .hm-shell{width:calc(100% - 32px)}
+  .hm-masthead .hm-shell{gap:14px;flex-direction:column;align-items:stretch}
+  .hm-pub-logo{width:min(210px,70vw);flex:0 1 auto}
+  .hm-pub-logo img{max-height:64px;object-position:left center}
+  .hm-masthead nav{display:flex;width:100%;justify-content:flex-start;gap:8px 14px}
+  .hm-masthead nav a{min-height:38px;display:inline-flex;align-items:center}
+  .hm-masthead nav a.hm-nav-cta{padding:9px 12px}
+  .hm-hero-grid,.hm-feature-layout,.hm-academy-grid{grid-template-columns:minmax(0,1fr)}
+  .hm-hero-copy,.hm-feature-copy{min-width:0}
+  .hm-hero h1{font-size:clamp(40px,11vw,58px)}
+  .hm-art{width:100%;min-height:clamp(270px,78vw,360px)}
+  .hm-section-head{align-items:flex-start}
+  .hm-feature-visual{min-height:280px}
+  .hm-account-inner,.hm-footer-main{align-items:flex-start}
+  .hm-footer-bottom{flex-direction:column}
+}
+@media(max-width:420px){
+  .hm-shell{width:calc(100% - 28px)}
+  .hm-top .hm-shell{font-size:10px;letter-spacing:.04em}
+  .hm-top a{overflow-wrap:anywhere}
+  .hm-actions{display:grid;grid-template-columns:1fr}
+  .hm-actions a,.hm-feature-link,.hm-academy a,.hm-account a{width:100%;text-align:center;white-space:normal}
+  .hm-art{min-height:260px}
+  .hm-art-stamp{right:0;padding:10px 12px;font-size:12px}
+  .hm-section{padding-block:42px}
+  .hm-discover-card{padding:21px}
+}
 </style>
 </head>
 <body>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2d">
+<title>Contact Us | Mizpah Publishing</title>
+<meta name="description" content="Contact Mizpah Publishing for book enquiries, customer assistance, order and payment support, downloads, publishing services and Academy enquiries.">
+<link rel="canonical" href="https://publishing.mizpahtechnology.com.ng/contact.html">
+<link rel="stylesheet" href="/assets/css/publishing-design-system.css">
+<style>
+.contact-page{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:54px 0 76px}
+.contact-heading{max-width:720px;margin:0 auto 30px;text-align:center}
+.contact-eyebrow{color:#a27b2d;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.contact-heading h1{margin:12px 0;color:#123d2d;font:500 clamp(36px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em}
+.contact-heading p{color:#68746c;line-height:1.8;margin:0}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:24px;align-items:start}
+.contact-card,.contact-aside{background:#fffdf8;border:1px solid #e8e4d9;border-radius:5px;box-shadow:0 18px 48px rgba(18,61,45,.07)}
+.contact-card{padding:clamp(22px,4vw,38px)}
+.contact-card h2,.contact-aside h2{margin:0 0 8px;color:#123d2d;font:500 25px Georgia,serif}
+.contact-card .intro{margin:0 0 25px;color:#68746c;font-size:14px;line-height:1.7}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.contact-field{display:grid;gap:7px}
+.contact-field.full{grid-column:1/-1}
+.contact-field label{color:#34483b;font-size:12px;font-weight:750}
+.contact-field input,.contact-field select,.contact-field textarea{width:100%;min-height:46px;padding:11px 12px;border:1px solid #d8d4c8;border-radius:4px;background:#fffefa;color:#202b25;font:inherit;font-size:14px}
+.contact-field textarea{min-height:150px;resize:vertical}
+.contact-submit{grid-column:1/-1;min-height:49px;border:1px solid #123d2d;border-radius:4px;background:#123d2d;color:#fff;font-size:12px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.contact-submit:hover{background:#09291e}
+.contact-submit:disabled{opacity:.65;cursor:wait}
+.contact-status{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:4px;font-size:13px;line-height:1.6}
+.contact-status[hidden]{display:none}
+.contact-status.success{background:#edf6ee;border:1px solid #c8e2ce;color:#205a34}
+.contact-status.error{background:#fff1ef;border:1px solid #efc9c3;color:#8b2f22}
+.contact-aside{padding:26px}
+.contact-aside p{color:#68746c;font-size:13px;line-height:1.8}
+.contact-aside a{color:#8e6b2a;text-decoration:none;overflow-wrap:anywhere}
+.contact-detail{padding:14px 0;border-top:1px solid #e8e4d9}
+.contact-detail strong{display:block;color:#123d2d;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.contact-privacy{grid-column:1/-1;color:#788279;font-size:11px;line-height:1.6;margin:0}
+.hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:760px){.contact-page{padding:38px 0 54px}.contact-layout{grid-template-columns:1fr}.contact-aside{order:2}}
+@media(max-width:520px){.contact-form{grid-template-columns:1fr}.contact-field.full,.contact-submit,.contact-status,.contact-privacy{grid-column:1}.contact-card{padding:21px 17px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Practical Knowledge | Better Business</span><span><a href="tel:+2347068645654">+234 706 864 5654</a></span></div></div>
+<header class="nav"><div class="wrap navin"><a class="brand" href="/index.html">Mizpah Publishing</a><nav aria-label="Main navigation"></nav></div></header>
+<main class="contact-page">
+  <div class="contact-heading">
+    <div class="contact-eyebrow">We are here to help</div>
+    <h1>Contact Mizpah Publishing</h1>
+    <p>Have a question about a book, an order, your digital library or our publishing and learning services? Send us a message and our team will respond.</p>
+  </div>
+  <div class="contact-layout">
+    <section class="contact-card" aria-labelledby="form-title">
+      <h2 id="form-title">Send us a message</h2>
+      <p class="intro">Complete the form below. Fields marked as required must be filled in.</p>
+      <form id="publishing-contact-form" class="contact-form" novalidate>
+        <div class="contact-field">
+          <label for="contact-name">Full name *</label>
+          <input id="contact-name" name="name" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-email">Email address *</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-phone">Phone number</label>
+          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+234...">
+        </div>
+        <div class="contact-field">
+          <label for="contact-subject">Enquiry type *</label>
+          <select id="contact-subject" name="subject" required>
+            <option value="Book enquiry">Book enquiry</option>
+            <option value="Order or payment support">Order or payment support</option>
+            <option value="Download or library access">Download or library access</option>
+            <option value="Publishing services">Publishing services</option>
+            <option value="Mizpah Academy">Mizpah Academy</option>
+            <option value="General enquiry">General enquiry</option>
+          </select>
+        </div>
+        <div class="contact-field full">
+          <label for="contact-message">Your message *</label>
+          <textarea id="contact-message" name="message" minlength="10" maxlength="5000" required placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="contact-website">Leave this field empty</label>
+          <input id="contact-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite" hidden></p>
+        <button class="contact-submit" id="contact-submit" type="submit">Send message</button>
+        <p class="contact-privacy">Your details will be used to respond to this enquiry and handled in accordance with our <a href="/privacy-policy.html">Privacy Policy</a>.</p>
+      </form>
+    </section>
+    <aside class="contact-aside">
+      <h2>Contact &amp; Support</h2>
+      <p>Prefer to contact us directly? Our support details are below.</p>
+      <div class="contact-detail"><strong>Email</strong><a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a></div>
+      <div class="contact-detail"><strong>Telephone</strong><a href="tel:+2347068645654">+234 706 864 5654</a></div>
+      <div class="contact-detail"><strong>Response</strong><p>Include your order reference where relevant so we can assist you more quickly.</p></div>
+    </aside>
+  </div>
+</main>
+<footer class="contact"><div class="wrap" style="width:min(1100px,calc(100% - 36px));margin:auto;padding:24px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <span>A publishing division of Mizpah Technology Limited · © 2026</span>
+  <span><a href="/index.html">Home</a> · <a href="/privacy-policy.html">Privacy Policy</a></span>
+</div></footer>
+<script src="/assets/js/publishing-shell.js" defer></script>
+<script src="/assets/js/publishing-contact.js" defer></script>
+</body>
+</html>

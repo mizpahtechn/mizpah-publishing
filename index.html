@@ -151,6 +151,22 @@ body{background:var(--hm-cream)!important;color:var(--hm-ink)}
   .hm-discover-card{padding:21px}
 }
 
+/* Keep Contact & Support email and phone stacked on mobile screens. */
+@media(max-width:760px){
+  .hm-footer .hm-footer-contact{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .hm-footer .hm-footer-contact a{
+    display:block!important;
+    width:fit-content;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+}
+
 /* Larger homepage navigation links */
 .hm-masthead nav{gap:clamp(16px,2.5vw,36px)}
 .hm-masthead nav a{font-size:15px;font-weight:750;min-height:48px;display:inline-flex;align-items:center}

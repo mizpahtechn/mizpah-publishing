@@ -19,7 +19,7 @@ document.querySelectorAll('header.nav:not(.hm-masthead)').forEach((header,index)
 
 });
 document.querySelectorAll('.top .wrap').forEach(el=>{
- el.innerHTML='<span>Practical Knowledge <span aria-hidden="true">|</span> Better Business</span><span><a href="mailto:info@mizpahtechnology.com.ng">Publication &amp; account support</a></span>';
+ el.innerHTML='<span>Practical Knowledge <span aria-hidden="true">|</span> Better Business</span><span class="pub-contact"><a href="tel:+2347068645654" aria-label="Call Mizpah Publishing at +234 706 864 5654">+234 706 864 5654</a> <span aria-hidden="true">·</span> <a href="mailto:info@mizpahtechnology.com.ng">Publication &amp; account support</a></span>';
 });
 document.querySelectorAll('.mizpah-footer-identity span').forEach(el=>el.textContent='A publishing division of Mizpah Technology Limited · © 2026');
 document.querySelectorAll('.mizpah-footer-links a[href="/#contact"]').forEach(el=>el.href='/index.html#contact');

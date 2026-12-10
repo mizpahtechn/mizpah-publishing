@@ -1,18 +1,23 @@
 # Mizpah Publishing
 
-Independent website for Mizpah Publishing House, maintained in its own GitHub repository and deployed as a separate Cloudflare Pages project.
+Independent static website for Mizpah Publishing House, maintained in its own GitHub repository and deployed as a separate Cloudflare Pages project.
 
 ## Cloudflare Pages production configuration
 
 - Git repository: `mizpahtechn/mizpah-publishing`
 - Production branch: `main`
-- Root directory: leave blank (Cloudflare's default repository root)
-- Build command: none
+- Root directory: blank (repository root)
+- Build command: none (this is a static HTML/CSS/JavaScript site)
 - Build output directory: `.`
-- Entry point: `index.html`
-- Planned production hostname: `publishing.mizpahtechnology.com.ng`
+- Production hostname: `publishing.mizpahtechnology.com.ng`
 
-The repository includes Cloudflare Pages advanced-mode `_worker.js`, `_headers`, and `_redirects` files. The worker uses the Pages static-assets binding and maintains site navigation.
+Cloudflare Pages should serve the repository's static files directly. Do not configure a framework preset, build command, alternate output directory, or a second Worker deployment. Legacy URL redirects are handled by `_redirects`; shared navigation is handled by `assets/js/publishing-shell.js`. There is intentionally no `_worker.js` HTML-rewriting layer.
+
+## Cache policy
+
+- HTML pages revalidate so new GitHub deployments become visible promptly.
+- Static assets use short browser caching with stale-while-revalidate.
+- Private account and checkout pages retain their no-index response headers.
 
 ## Safety and separation
 

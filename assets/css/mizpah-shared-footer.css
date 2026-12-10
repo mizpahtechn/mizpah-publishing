@@ -53,3 +53,15 @@
 .mizpah-footer-contact a:hover,.mizpah-footer-contact a:focus{
   color:#f0d98a!important;text-decoration:underline!important;
 }
+
+/* Keep the homepage Contact & Support phone visible below the email. */
+.hm-footer-contact .hm-footer-phone{
+  display:block;
+  width:fit-content;
+  margin:8px 0 0;
+  color:inherit;
+  font-weight:700;
+  text-decoration:none;
+}
+.hm-footer-contact .hm-footer-phone:hover,
+.hm-footer-contact .hm-footer-phone:focus{text-decoration:underline;}

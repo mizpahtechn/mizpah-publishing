@@ -1,25 +1,27 @@
-/knowledge-checkout.html
-  X-Robots-Tag: noindex, nofollow
-/knowledge-library.html
-  X-Robots-Tag: noindex, nofollow
-/academy-course.html
-  X-Robots-Tag: noindex, nofollow
-
+# Keep HTML fresh after deployments and apply baseline security headers site-wide.
 /*
-  Cache HTML conservatively so deployments appear promptly.
-  Keep static assets cached briefly while allowing revalidation.
-*/
- /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-*/
 
+# Keep private customer and course access pages out of search results.
+/knowledge-checkout.html
+  X-Robots-Tag: noindex, nofollow
+
+/knowledge-library.html
+  X-Robots-Tag: noindex, nofollow
+
+/academy-course.html
+  X-Robots-Tag: noindex, nofollow
+
+# Revalidate HTML so visitors receive the latest published pages.
 /*.html
   Cache-Control: no-cache, must-revalidate
 
+# Cache static assets briefly; give image assets a longer cache lifetime.
 /assets/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /assets/images/*
+  ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

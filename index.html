@@ -102,12 +102,20 @@ body{background:var(--hm-cream)!important;color:var(--hm-ink)}
 .hm-account p{margin:0;color:#68736a;font-size:12px;line-height:1.7}
 .hm-account a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 17px;border:1px solid #b9b39f;color:var(--hm-green);text-decoration:none;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .hm-footer{background:#08251b;color:#dce6de;padding:42px 0 25px}
-.hm-footer-main{display:flex;align-items:start;justify-content:space-between;gap:25px;padding-bottom:28px;border-bottom:1px solid #ffffff20}
-
-
-.hm-footer p{max-width:440px;margin:12px 0 0;color:#c4d1c6;font-size:12px;line-height:1.75}
-.hm-footer a{color:#e7cb83;text-decoration:none}
-.hm-footer-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:18px;color:#aebfb2;font-size:10px}
+.hm-footer-main{display:grid;grid-template-columns:minmax(240px,1.5fr) minmax(150px,.8fr) minmax(220px,1fr);gap:clamp(28px,5vw,70px);padding-bottom:32px;border-bottom:1px solid #ffffff24}
+.hm-footer-brand img{display:block;width:min(250px,100%);max-height:92px;object-fit:contain;object-position:left center}
+.hm-footer-brand p{max-width:390px;margin:17px 0 0;color:#c4d1c6;font-size:13px;line-height:1.8}
+.hm-footer h3{margin:5px 0 16px;color:#fff;font:600 15px Georgia,serif;letter-spacing:.02em}
+.hm-footer-links{display:grid;gap:11px}
+.hm-footer-links a,.hm-footer-contact a{width:fit-content;color:#e7cb83;text-decoration:none;font-size:12px;line-height:1.6}
+.hm-footer-links a:hover,.hm-footer-contact a:hover{text-decoration:underline;color:#fff}
+.hm-footer-contact p{margin:0 0 10px;color:#c4d1c6;font-size:12px;line-height:1.8}
+.hm-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-top:20px;color:#aebfb2;font-size:11px}
+.hm-footer-bottom nav{display:flex;gap:10px 20px;flex-wrap:wrap}
+.hm-footer-bottom nav a{color:#e7cb83;text-decoration:none}
+.hm-footer-bottom nav a:hover{text-decoration:underline}
+@media(max-width:760px){.hm-footer-main{grid-template-columns:1fr 1fr;gap:28px}.hm-footer-brand{grid-column:1/-1}}
+@media(max-width:520px){.hm-footer-main{grid-template-columns:1fr;gap:25px}.hm-footer-brand{grid-column:auto}.hm-footer-bottom{align-items:flex-start;flex-direction:column}.hm-footer-bottom nav{gap:10px 16px}}
 @media(max-width:850px){.hm-masthead .hm-shell{min-height:72px}.hm-masthead nav{gap:13px}.hm-hero-grid,.hm-feature-layout{grid-template-columns:1fr}.hm-art{min-height:400px}.hm-feature-visual{min-height:350px}.hm-discover-grid{grid-template-columns:1fr 1fr}.hm-academy-grid{grid-template-columns:1fr}.hm-academy a{justify-self:start}}
 @media(max-width:600px){.hm-top .hm-shell{justify-content:center;min-height:34px}.hm-top .hm-shell span:first-child{display:none}.hm-masthead .hm-shell{align-items:flex-start;flex-direction:column;gap:13px;padding:17px 0}.hm-masthead nav{width:100%;gap:10px 16px}.hm-masthead nav a{font-size:11px}.hm-masthead nav a.hm-nav-cta{padding:9px 12px}.hm-hero{padding:48px 0 44px}.hm-hero h1{font-size:clamp(43px,12vw,58px)}.hm-art{min-height:315px}.hm-cover-main{height:78%;width:47%}.hm-cover-left,.hm-cover-right{height:56%;width:32%}.hm-ribbon .hm-shell{padding:16px 0;gap:12px 20px;font-size:9px}.hm-section-head{align-items:flex-start;flex-direction:column}.hm-feature-visual{min-height:300px}.hm-feature-visual img{width:49%;max-height:270px}.hm-feature-list{grid-template-columns:1fr}.hm-discover-grid{grid-template-columns:1fr}.hm-discover-card{min-height:225px}.hm-account-inner,.hm-footer-main{align-items:flex-start;flex-direction:column}.hm-account a{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.hm-discover-card{transition:none}}
@@ -253,8 +261,30 @@ body{background:var(--hm-cream)!important;color:var(--hm-ink)}
 <section class="hm-account"><div class="hm-shell hm-account-inner"><div><h2>Your books, together in one place.</h2><p>Sign in to your Mizpah account to access eligible purchases, your reading library and available digital editions.</p></div><a href="/knowledge-library.html">Open My Library&nbsp; ↗</a></div></section>
 </main>
 <footer class="hm-footer"><div class="hm-shell">
-<div class="hm-footer-main"><div><p>A publishing division of Mizpah Technology Limited, bringing together practical books, specialist knowledge and structured learning.</p></div><div><p>Publication and account support<br><a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a></p></div></div>
-<div class="hm-footer-bottom"><span>© 2026 Mizpah Technology Limited. All rights reserved.</span><span><a href="/digital-library.html">Catalogue</a> &nbsp;·&nbsp; <a href="/knowledge-library.html">Customer Library</a> &nbsp;·&nbsp; <a href="/academy.html">Academy</a></span></div>
+<div class="hm-footer-main">
+  <div class="hm-footer-brand">
+    <a href="/index.html" aria-label="Mizpah Publishing House home"><img src="/assets/images/mizpah-publishing-house-logo.webp" alt="Mizpah Publishing House"></a>
+    <p>A publishing division of Mizpah Technology Limited, bringing together practical books, specialist knowledge and structured learning for purposeful progress.</p>
+  </div>
+  <div>
+    <h3>Explore</h3>
+    <nav class="hm-footer-links" aria-label="Footer navigation">
+      <a href="/digital-library.html">Books &amp; Guides</a>
+      <a href="/poultry-hatchery-knowledge-series.html">Poultry &amp; Hatchery Series</a>
+      <a href="/academy.html">Mizpah Academy</a>
+      <a href="/knowledge-library.html">My Library</a>
+    </nav>
+  </div>
+  <div class="hm-footer-contact">
+    <h3>Contact &amp; Support</h3>
+    <p>For publication enquiries, customer assistance and account support, contact our team.</p>
+    <a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a>
+  </div>
+</div>
+<div class="hm-footer-bottom">
+  <span>© 2026 Mizpah Technology Limited. All rights reserved.</span>
+  <nav aria-label="Footer quick links"><a href="/index.html">Home</a><a href="/digital-library.html">Catalogue</a><a href="/knowledge-library.html">Customer Library</a><a href="/academy.html">Academy</a></nav>
+</div>
 </div></footer>
 <script src="/assets/js/publishing-shell.js" defer></script>
 </body>

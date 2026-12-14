@@ -1,5 +1,5 @@
 (()=>{'use strict';
-if(!document.getElementById('hm-whatsapp-icon-styles')){const style=document.createElement('style');style.id='hm-whatsapp-icon-styles';style.textContent='.hm-footer-contact a.hm-footer-whatsapp,.mizpah-footer-contact a.hm-footer-whatsapp{display:inline-flex;align-items:center;gap:8px}.hm-whatsapp-icon{display:inline-block;flex:0 0 20px;vertical-align:middle}.hm-footer-brand>a{display:inline-flex;align-items:center;justify-content:flex-start;width:fit-content;max-width:100%;padding:10px 14px;background:#fff;border:1px solid rgba(255,255,255,.72);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.18)}.hm-footer-brand img{display:block;max-width:100%;object-fit:contain;object-position:left center}';document.head.append(style);}
+if(!document.getElementById('hm-whatsapp-icon-styles')){const style=document.createElement('style');style.id='hm-whatsapp-icon-styles';style.textContent='.hm-footer-contact a.hm-footer-whatsapp,.mizpah-footer-contact a.hm-footer-whatsapp{display:inline-flex;align-items:center;gap:8px;color:inherit!important;text-decoration:inherit!important;font:inherit!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}.hm-whatsapp-icon{display:inline-block;flex:0 0 20px;vertical-align:middle}.hm-footer-brand>a{display:inline-flex;align-items:center;justify-content:flex-start;width:fit-content;max-width:100%;padding:10px 14px;background:#fff;border:1px solid rgba(255,255,255,.72);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.18)}.hm-footer-brand img{display:block;max-width:100%;object-fit:contain;object-position:left center}';document.head.append(style);}
 if(!document.getElementById('pub-logo-styles')){const style=document.createElement('style');style.id='pub-logo-styles';style.textContent='.pub-logo{display:block;flex:0 1 340px;width:clamp(260px,30vw,340px);line-height:0}.pub-logo img{display:block;width:100%;height:auto;max-height:130px;object-fit:contain;object-position:left center}@media(max-width:760px){.pub-logo{width:clamp(240px,60vw,290px);flex:0 1 290px}.pub-logo img{max-height:108px}}';document.head.append(style);}
 const links=[['Home','/index.html'],['Books & Guides','/digital-library.html'],['Poultry Series','/poultry-hatchery-knowledge-series.html'],['Academy','/academy.html'],['Contact Us','/contact.html'],['My Library','/knowledge-library.html']];
 const path=(location.pathname.replace(/\/+$/,'')||'/index.html')==='/'?'/index.html':(location.pathname.replace(/\/+$/,'')||'/index.html');
@@ -48,9 +48,16 @@ const ensureWhatsAppFooter=()=>{
   if(staticWrap)staticWrap.remove();
   link.classList.add('hm-footer-whatsapp');link.href='https://wa.me/2347068645654?text=Hello%20Mizpah%20Publishing%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20books%20and%20publications.';
   link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Chat with Mizpah Publishing on WhatsApp');
+  const email=section.querySelector('a[href^="mailto:"]');
   const phone=section.querySelector('a[href^="tel:"]');
+  // Keep every footer's contact details in one consistent order: email, phone, WhatsApp.
+  // Move the existing elements rather than creating duplicates or leaving the CTA wrapper outside the contact column.
+  if(email&&phone&&email.nextElementSibling!==phone)email.insertAdjacentElement('afterend',phone);
   if(phone&&link.previousElementSibling!==phone)phone.insertAdjacentElement('afterend',link);
-  else if(!phone&&!section.contains(link))section.append(link);
+  else if(!phone&&email&&link.previousElementSibling!==email)email.insertAdjacentElement('afterend',link);
+  else if(!phone&&!email&&!section.contains(link))section.append(link);
+  link.removeAttribute('style');
+  if(staticWrap&&staticWrap.isConnected)staticWrap.remove();
   if(!link.querySelector('.hm-whatsapp-icon'))link.insertAdjacentHTML('afterbegin',whatsappIcon);
  });
 };

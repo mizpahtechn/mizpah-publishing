@@ -1,6 +1,19 @@
 (()=>{'use strict';
 if(!document.getElementById('hm-whatsapp-icon-styles')){const style=document.createElement('style');style.id='hm-whatsapp-icon-styles';style.textContent='.hm-footer-contact a.hm-footer-whatsapp,.mizpah-footer-contact a.hm-footer-whatsapp{display:inline-flex;align-items:center;gap:8px;color:inherit!important;text-decoration:inherit!important;font:inherit!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}.hm-whatsapp-icon{display:inline-block;flex:0 0 20px;vertical-align:middle}.hm-footer-brand>a{display:inline-flex;align-items:center;justify-content:flex-start;width:fit-content;max-width:100%;padding:10px 14px;background:#fff;border:1px solid rgba(255,255,255,.72);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.18)}.hm-footer-brand img{display:block;max-width:100%;object-fit:contain;object-position:left center}';document.head.append(style);}
 if(!document.getElementById('pub-logo-styles')){const style=document.createElement('style');style.id='pub-logo-styles';style.textContent='.pub-logo{display:block;flex:0 1 340px;width:clamp(260px,30vw,340px);line-height:0}.pub-logo img{display:block;width:100%;height:auto;max-height:130px;object-fit:contain;object-position:left center}@media(max-width:760px){.pub-logo{width:clamp(240px,60vw,290px);flex:0 1 290px}.pub-logo img{max-height:108px}}';document.head.append(style);}
+if(!document.getElementById('mizpah-footer-centering-styles')){const style=document.createElement('style');style.id='mizpah-footer-centering-styles';style.textContent=`
+footer,.mizpah-site-footer,.hm-footer{ text-align:center!important; }
+footer>.wrap,footer>.hm-shell,footer>.mizpah-footer-inner,footer .wrap,footer .hm-shell,footer .mizpah-footer-inner{margin-left:auto!important;margin-right:auto!important;text-align:center!important;}
+footer .hm-footer-main{justify-items:center!important;text-align:center!important;}
+footer .hm-footer-main>*,footer .hm-footer-brand,footer .hm-footer-contact{justify-self:center!important;text-align:center!important;}
+footer .hm-footer-brand>a{margin-left:auto!important;margin-right:auto!important;}
+footer .hm-footer-links,footer .hm-footer-bottom,footer .hm-footer-bottom nav,footer .mizpah-footer-links{justify-content:center!important;text-align:center!important;}
+footer .hm-footer-contact{align-items:center!important;}
+footer .contact>.wrap{justify-content:center!important;align-items:center!important;text-align:center!important;}
+footer .mizpah-footer-identity{align-items:center!important;text-align:center!important;}
+footer .mizpah-footer-contact{justify-content:center!important;align-items:center!important;text-align:center!important;}
+@media(max-width:760px){footer .hm-footer-main{justify-items:center!important;}footer .hm-footer-bottom nav{justify-content:center!important;}}
+`;document.head.append(style);}
 const links=[['Home','/index.html'],['Books & Guides','/digital-library.html'],['Poultry Series','/poultry-hatchery-knowledge-series.html'],['Academy','/academy.html'],['Contact Us','/contact.html'],['My Library','/knowledge-library.html']];
 const path=(location.pathname.replace(/\/+$/,'')||'/index.html')==='/'?'/index.html':(location.pathname.replace(/\/+$/,'')||'/index.html');
 const activePath=path.startsWith('/book-')?'/poultry-hatchery-knowledge-series.html':(['/knowledge-product.html','/knowledge-checkout.html'].includes(path)?'/digital-library.html':path==='/academy-course.html'?'/academy.html':path);

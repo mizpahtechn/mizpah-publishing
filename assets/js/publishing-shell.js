@@ -28,41 +28,5 @@ document.querySelectorAll('.hm-footer-contact').forEach(section=>{if(!section.qu
 document.querySelectorAll('.mizpah-footer-identity span').forEach(el=>el.textContent='A publishing division of Mizpah Technology Limited · © 2026');
 document.querySelectorAll('.mizpah-footer-inner').forEach(footer=>{let contact=footer.querySelector('.mizpah-footer-contact');if(!contact){contact=document.createElement('div');contact.className='mizpah-footer-contact';contact.innerHTML='<a href="tel:+2347068645654" aria-label="Call Mizpah Publishing at +234 706 864 5654">+234 706 864 5654</a><a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a>';const nav=footer.querySelector('.mizpah-footer-links');footer.insertBefore(contact,nav||null);}});
 document.querySelectorAll('footer').forEach(footer=>{if(!footer.querySelector('.hm-footer-contact,.mizpah-footer-contact')){const contact=document.createElement('section');contact.className='mizpah-footer-contact';contact.setAttribute('aria-label','Contact and support');contact.innerHTML='<h3>Contact &amp; Support</h3><p>For publication enquiries, customer assistance and account support, contact our team.</p><a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a><a href="tel:+2347068645654">+234 706 864 5654</a>';footer.append(contact);}});
-const whatsappIcon='<svg class="hm-whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#25D366"/><path fill="#fff" d="M23.1 18.6c-.35-.18-2.06-1.02-2.38-1.14-.32-.12-.55-.18-.78.18-.23.35-.9 1.14-1.1 1.37-.2.24-.4.27-.75.09-.35-.17-1.48-.54-2.82-1.74-1.04-.93-1.74-2.07-1.94-2.42-.2-.35-.02-.54.15-.71.16-.16.35-.41.53-.62.17-.2.23-.35.35-.59.12-.23.06-.44-.03-.62-.09-.17-.78-1.88-1.07-2.58-.28-.68-.57-.59-.78-.6h-.67c-.24 0-.62.09-.94.44-.32.35-1.23 1.2-1.23 2.93s1.26 3.4 1.44 3.63c.17.24 2.49 3.79 6.02 5.31.84.36 1.49.58 2 .74.84.27 1.61.23 2.22.14.67-.1 2.07-.85 2.36-1.67.29-.82.29-1.52.2-1.67-.09-.15-.32-.24-.67-.41z"/><path fill="#fff" d="M16 3.5C9.1 3.5 3.5 9.1 3.5 16c0 2.2.58 4.37 1.68 6.27L3.4 28.6l6.49-1.7A12.45 12.45 0 0 0 16 28.5c6.9 0 12.5-5.6 12.5-12.5S22.9 3.5 16 3.5zm0 22.75c-1.96 0-3.88-.53-5.56-1.52l-.4-.24-3.85 1.01 1.03-3.75-.26-.42A10.25 10.25 0 0 1 5.5 16C5.5 10.21 10.21 5.5 16 5.5S26.5 10.21 26.5 16 21.79 26.25 16 26.25z"/></svg>';
-const ensureWhatsAppFooter=()=>{
- document.querySelectorAll('footer,.hm-footer-contact,.mizpah-footer-contact').forEach(footer=>{
-  let section=footer.matches('.hm-footer-contact,.mizpah-footer-contact')?footer:footer.querySelector('.hm-footer-contact,.mizpah-footer-contact');
-  if(!section&&footer.matches('footer')){
-   section=document.createElement('section');section.className='mizpah-footer-contact';section.setAttribute('aria-label','Contact and support');
-   section.innerHTML='<h3>Contact &amp; Support</h3><p>For publication enquiries, customer assistance and account support, contact our team.</p><a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a><a href="tel:+2347068645654">+234 706 864 5654</a>';
-   footer.append(section);
-  }
-  if(!section)return;
-  const staticWrap=footer.querySelector('.hm-footer-whatsapp-static');
-  let link=section.querySelector('a.hm-footer-whatsapp,a[href*="wa.me/2347068645654"]')||(staticWrap&&staticWrap.querySelector('a.hm-footer-whatsapp'))||footer.querySelector('a.hm-footer-whatsapp');
-  if(!link){
-   link=document.createElement('a');link.href='https://wa.me/2347068645654?text=Hello%20Mizpah%20Publishing%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20books%20and%20publications.';
-   link.target='_blank';link.rel='noopener noreferrer';link.className='hm-footer-whatsapp';link.textContent='Chat with us on WhatsApp';
-   link.setAttribute('aria-label','Chat with Mizpah Publishing on WhatsApp');
-  }
-  if(staticWrap)staticWrap.remove();
-  link.classList.add('hm-footer-whatsapp');link.href='https://wa.me/2347068645654?text=Hello%20Mizpah%20Publishing%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20books%20and%20publications.';
-  link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Chat with Mizpah Publishing on WhatsApp');
-  const email=section.querySelector('a[href^="mailto:"]');
-  const phone=section.querySelector('a[href^="tel:"]');
-  // Keep every footer's contact details in one consistent order: email, phone, WhatsApp.
-  // Move the existing elements rather than creating duplicates or leaving the CTA wrapper outside the contact column.
-  if(email&&phone&&email.nextElementSibling!==phone)email.insertAdjacentElement('afterend',phone);
-  if(phone&&link.previousElementSibling!==phone)phone.insertAdjacentElement('afterend',link);
-  else if(!phone&&email&&link.previousElementSibling!==email)email.insertAdjacentElement('afterend',link);
-  else if(!phone&&!email&&!section.contains(link))section.append(link);
-  link.removeAttribute('style');
-  if(staticWrap&&staticWrap.isConnected)staticWrap.remove();
-  if(!link.querySelector('.hm-whatsapp-icon'))link.insertAdjacentHTML('afterbegin',whatsappIcon);
- });
-};
-if(!document.getElementById('hm-whatsapp-icon-styles')){const style=document.createElement('style');style.id='hm-whatsapp-icon-styles';style.textContent='.hm-footer-whatsapp{display:inline-flex!important;align-items:center!important;gap:8px!important;visibility:visible!important;opacity:1!important}.hm-whatsapp-icon{display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;max-width:22px!important;visibility:visible!important;opacity:1!important}';document.head.append(style);}
-ensureWhatsAppFooter();
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureWhatsAppFooter,{once:true});
-if(!window.__mizpahWhatsAppFooterObserver&&document.documentElement){window.__mizpahWhatsAppFooterObserver=new MutationObserver(()=>ensureWhatsAppFooter());window.__mizpahWhatsAppFooterObserver.observe(document.documentElement,{childList:true,subtree:true});}document.querySelectorAll('.mizpah-footer-links a[href="/#contact"]').forEach(el=>el.href='/index.html#contact');
+document.querySelectorAll('.mizpah-footer-links a[href="/#contact"]').forEach(el=>el.href='/index.html#contact');
 })();

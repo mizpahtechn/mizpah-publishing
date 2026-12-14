@@ -174,7 +174,7 @@ footer.mizpah-site-footer .mizpah-footer-logo {
   background:transparent!important;
   padding:0!important;
   border:0!important;
-  filter:brightness(0) invert(1) drop-shadow(0 1px 5px rgba(255,255,255,.22));
+  filter:drop-shadow(0 1px 3px rgba(196,154,40,.48)) drop-shadow(0 0 5px rgba(255,255,255,.18));
 }
 footer.mizpah-site-footer .mizpah-footer-identity-copy {
   display:flex!important;

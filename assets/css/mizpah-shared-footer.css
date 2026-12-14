@@ -1,124 +1,148 @@
-/* Shared Mizpah Smart Hatchery footer — consistent across every public page. */
-.mizpah-site-footer{
-  display:block!important;
+/* Mizpah Publishing — shared footer alignment for every page template. */
+footer,
+footer.mizpah-site-footer,
+footer.hm-footer,
+footer.contact {
+  box-sizing:border-box;
   width:100%;
-  margin:48px 0 0;
-  padding:0 20px;
+  max-width:100%;
+  margin-inline:auto;
+  text-align:center!important;
+  overflow-wrap:anywhere;
+}
+footer .wrap,
+footer .hm-shell,
+footer .mizpah-footer-inner {
+  box-sizing:border-box;
+  width:min(1180px, calc(100% - 32px))!important;
+  max-width:1180px!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+footer .hm-footer-main {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:center!important;
+  gap:24px!important;
+  padding:30px 0 22px!important;
+  text-align:center!important;
+}
+footer .hm-footer-brand,
+footer .hm-footer-contact,
+footer .hm-footer-main > div {
+  width:100%;
+  min-width:0;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  margin-inline:auto!important;
+}
+footer .hm-footer-brand img {
+  display:block!important;
+  max-width:min(260px,80vw)!important;
+  height:auto!important;
+  margin:0 auto 14px!important;
+  object-fit:contain;
+  object-position:center;
+}
+footer .hm-footer-brand p,
+footer .hm-footer-contact p {
+  max-width:620px;
+  margin:0 auto 12px!important;
+  text-align:center!important;
+}
+footer .hm-footer-links,
+footer .hm-footer-bottom,
+footer .hm-footer-bottom nav,
+footer .mizpah-footer-links,
+footer .mizpah-footer-contact {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px 18px!important;
+  width:100%;
+  min-width:0;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+footer .hm-footer-bottom {
+  flex-direction:column!important;
+  padding:18px 0 22px!important;
+}
+footer .hm-footer-links a,
+footer .hm-footer-bottom nav a,
+footer .mizpah-footer-links a,
+footer .mizpah-footer-contact a {
+  display:inline-block;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  text-align:center!important;
+}
+footer.mizpah-site-footer {
+  display:block!important;
+  padding:0 16px!important;
+  margin:42px 0 0!important;
   background:#03451f!important;
   color:#fff!important;
   border-top:4px solid #c49a28;
-  font:14px/1.5 Arial,Helvetica,sans-serif;
+  font:14px/1.55 Arial,Helvetica,sans-serif;
 }
-.mizpah-footer-inner{width:min(1180px,100%);margin:0 auto}
-.mizpah-footer-identity{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;text-align:center;padding:23px 12px 18px;
+.mizpah-footer-inner {width:min(1180px,100%);margin-inline:auto!important}
+.mizpah-footer-identity {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px;
+  padding:24px 10px 18px;
+  text-align:center!important;
   color:#fff!important;
 }
-.mizpah-footer-identity strong{
-  display:block;color:#fff!important;font-size:17px;letter-spacing:.08em;
-  font-weight:900;
-}
-.mizpah-footer-identity span{color:#f4f4ed!important;font-size:13px}
-.mizpah-footer-links{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-  gap:0;border-top:1px solid rgba(255,255,255,.24);
-  padding:14px 8px 18px;text-align:center;
-}
-.mizpah-footer-links a{
-  display:inline-block;color:#fff!important;text-decoration:none!important;
-  font-size:13px;font-weight:700;padding:4px 15px;
-}
-.mizpah-footer-links a+a{border-left:1px solid rgba(255,255,255,.55)}
-.mizpah-footer-links a:hover,.mizpah-footer-links a:focus{
-  color:#f0d98a!important;text-decoration:underline!important;
-}
-@media(max-width:640px){
-  .mizpah-site-footer{padding:0 14px;margin-top:32px}
-  .mizpah-footer-identity{padding:20px 8px 15px}
-  .mizpah-footer-links{gap:4px 0;padding:12px 0 16px}
-  .mizpah-footer-links a{padding:5px 10px;font-size:12px}
-  .mizpah-footer-links a+a{border-left:0}
-  .mizpah-footer-links a:not(:last-child)::after{content:"";display:inline-block}
-}
-
-.mizpah-footer-contact{
-  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
-  gap:8px 24px;padding:0 12px 16px;text-align:center;
-}
-.mizpah-footer-contact a{
-  color:#fff!important;text-decoration:none!important;font-weight:800;
-  font-size:14px;overflow-wrap:anywhere;
-}
-.mizpah-footer-contact a:hover,.mizpah-footer-contact a:focus{
-  color:#f0d98a!important;text-decoration:underline!important;
-}
-
-/* Keep the homepage Contact & Support phone visible below the email. */
-.hm-footer-contact .hm-footer-phone{
-  display:block;
-  width:fit-content;
-  margin:8px 0 0;
-  color:inherit;
-  font-weight:700;
-  text-decoration:none;
-}
-.hm-footer-contact .hm-footer-phone:hover,
-.hm-footer-contact .hm-footer-phone:focus{text-decoration:underline;}
-
-
-/* Site-wide footer alignment: keep all footer sections centered and balanced. */
-.mizpah-site-footer, footer:not(.hm-footer), .hm-footer {
-  text-align:center!important;
-}
-.mizpah-site-footer > *, footer:not(.hm-footer) > *, .hm-footer > * {
-  margin-left:auto!important;
-  margin-right:auto!important;
-}
-.mizpah-site-footer .mizpah-footer-inner,
-.mizpah-site-footer .mizpah-footer-identity,
-.mizpah-site-footer .mizpah-footer-links,
-.mizpah-site-footer .mizpah-footer-contact {
-  margin-left:auto!important;
-  margin-right:auto!important;
-  justify-content:center!important;
-  align-items:center!important;
-  text-align:center!important;
-}
-.hm-footer .hm-shell,
-.hm-footer .hm-footer-main,
-.hm-footer .hm-footer-bottom,
-.hm-footer .hm-footer-bottom nav {
-  justify-content:center!important;
-  justify-items:center!important;
-  text-align:center!important;
-}
-.hm-footer .hm-footer-main {
-  grid-template-columns:minmax(0,1fr)!important;
-}
-.hm-footer .hm-footer-main > *,
-.hm-footer .hm-footer-contact,
-.hm-footer .hm-footer-brand,
-.hm-footer .hm-footer-links {
-  justify-self:center!important;
-  align-items:center!important;
-  text-align:center!important;
-}
+.mizpah-footer-identity strong {color:#fff!important;font-size:17px;letter-spacing:.08em;font-weight:900}
+.mizpah-footer-identity span {color:#f4f4ed!important;font-size:13px}
+.mizpah-footer-links {border-top:1px solid rgba(255,255,255,.24);padding:14px 8px 18px}
+.mizpah-footer-links a,
+.mizpah-footer-contact a {color:#fff!important;text-decoration:none!important;font-weight:700}
+.mizpah-footer-links a:hover,
+.mizpah-footer-links a:focus,
+.mizpah-footer-contact a:hover,
+.mizpah-footer-contact a:focus {color:#f0d98a!important;text-decoration:underline!important}
+.mizpah-footer-contact {padding:0 10px 18px}
 footer.contact > .wrap {
   display:flex!important;
   flex-direction:column!important;
   justify-content:center!important;
   align-items:center!important;
+  gap:10px!important;
   text-align:center!important;
 }
-footer.contact .mizpah-footer-contact,
-footer.contact .hm-footer-contact {
-  justify-content:center!important;
-  align-items:center!important;
-  text-align:center!important;
-}
-@media(max-width:640px){
-  .hm-footer .hm-footer-main{grid-template-columns:minmax(0,1fr)!important}
-  .hm-footer .hm-footer-bottom nav{justify-content:center!important}
-  footer.contact > .wrap{gap:10px!important}
+footer.contact > .wrap > * {display:block;max-width:100%;text-align:center!important}
+@media(max-width:640px) {
+  footer {padding-left:0!important;padding-right:0!important}
+  footer .wrap,
+  footer .hm-shell,
+  footer .mizpah-footer-inner {
+    width:calc(100% - 28px)!important;
+  }
+  footer .hm-footer-main {gap:20px!important;padding:24px 0 18px!important}
+  footer .hm-footer-brand p,
+  footer .hm-footer-contact p {max-width:100%;font-size:13px;line-height:1.65}
+  footer .hm-footer-links,
+  footer .hm-footer-bottom nav,
+  footer .mizpah-footer-links,
+  footer .mizpah-footer-contact {
+    gap:8px 12px!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  footer .hm-footer-links a,
+  footer .hm-footer-bottom nav a,
+  footer .mizpah-footer-links a {padding:4px 2px!important;font-size:12px}
+  footer .hm-footer-bottom {gap:12px!important}
+  footer.mizpah-site-footer {padding:0 12px!important;margin-top:30px!important}
+  footer.contact > .wrap {width:calc(100% - 28px)!important;padding:22px 0!important}
 }

@@ -38,7 +38,9 @@ const ensureWhatsAppFooter=()=>{
    footer.append(section);
   }
   if(!section)return;
-  let link=section.querySelector('a.hm-footer-whatsapp,a[href*="wa.me/2347068645654"]');
+  const staticWrap=footer.querySelector('.hm-footer-whatsapp-static');
+  let link=section.querySelector('a.hm-footer-whatsapp,a[href*="wa.me/2347068645654"]')||(staticWrap&&staticWrap.querySelector('a.hm-footer-whatsapp'))||footer.querySelector('a.hm-footer-whatsapp');
+  if(staticWrap&&!section.contains(staticWrap)){const phone=section.querySelector('a[href^="tel:"]');if(phone)phone.insertAdjacentElement('afterend',staticWrap);else section.append(staticWrap);}
   if(!link){
    link=document.createElement('a');link.href='https://wa.me/2347068645654?text=Hello%20Mizpah%20Publishing%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20books%20and%20publications.';
    link.target='_blank';link.rel='noopener noreferrer';link.className='hm-footer-whatsapp';link.textContent='Chat with us on WhatsApp';

@@ -27,5 +27,5 @@ $('signout').onclick=async()=>{await db.auth.signOut();session=null;$('dashboard
 db.auth.getSession().then(async({data})=>{session=data.session;if(session?.user?.email_confirmed_at)await loadLibrary();else $('auth').classList.remove('hidden');});db.auth.onAuthStateChange((_event,s)=>{session=s;if(!s){$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden');}});
 })();
 </script><script src="/assets/js/knowledge-referrals.js" defer></script>
-<script src="/assets/js/publishing-shell-20261217.js" defer></script>
+<script src="/assets/js/publishing-shell-20261218.js" defer></script>
 </body></html>

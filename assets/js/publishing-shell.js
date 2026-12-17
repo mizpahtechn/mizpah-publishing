@@ -29,7 +29,7 @@ const run=()=>{
   footers.filter(item=>item!==footer).forEach(item=>item.remove());
   footer.className='mizpah-site-footer';
   footer.setAttribute('role','contentinfo');
-  footer.innerHTML=footerMarkup;
+  if(footerMarkup.trim()) footer.innerHTML=footerMarkup;
   document.querySelectorAll('.mizpah-footer-links a[href="/#contact"]').forEach(el=>el.href='/index.html#contact');
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();

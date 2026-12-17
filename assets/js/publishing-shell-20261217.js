@@ -4,15 +4,13 @@
 const run=()=>{
   const path=(location.pathname.replace(/\/+$/,'')||'/index.html');
   const normalized=path==='/'?'/index.html':path;
-  const keepExistingFooter=['/academy.html','/academy','/knowledge-library.html'].includes(normalized);
+  const keepExistingFooter=['/academy.html','/academy','/knowledge-library.html','/knowledge-library'].includes(normalized);
   if(keepExistingFooter)return;
   const cssPath='/assets/css/mizpah-shared-footer.css?v=unified-footer-20261217-06';
   if(!document.querySelector('link[data-mizpah-shared-footer]')){
     const link=document.createElement('link');link.rel='stylesheet';link.href=cssPath;link.dataset.mizpahSharedFooter='true';document.head.append(link);
   }
   const links=[['Home','/index.html'],['Books & Guides','/digital-library.html'],['Poultry Series','/poultry-hatchery-knowledge-series.html'],['Academy','/academy.html'],['Contact Us','/contact.html'],['My Library','/knowledge-library.html']];
-  const path=(location.pathname.replace(/\/+$/,'')||'/index.html');
-  const normalized=path==='/'?'/index.html':path;
   const active=normalized.startsWith('/book-')?'/poultry-hatchery-knowledge-series.html':(['/knowledge-product.html','/knowledge-checkout.html'].includes(normalized)?'/digital-library.html':normalized==='/academy-course.html'?'/academy.html':normalized);
   document.querySelectorAll('header.nav:not(.hm-masthead)').forEach((header,index)=>{
     const wrap=header.querySelector('.navin')||header.querySelector('.wrap');if(!wrap)return;

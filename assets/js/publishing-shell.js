@@ -2,7 +2,7 @@
 // Shared footer repair: restore the complete canonical footer on every page.
 
 const run=()=>{
-  const path=(location.pathname.replace(/\\/+$/,'')||'/index.html');
+  const path=(location.pathname.replace(/\/+$/,'')||'/index.html');
   const normalized=path==='/'?'/index.html':path;
   const keepFooter=normalized==='/knowledge-library.html'||normalized==='/academy.html'||normalized==='/academy-course.html';
   if(!keepFooter){document.querySelectorAll('footer').forEach(item=>item.remove());return;}

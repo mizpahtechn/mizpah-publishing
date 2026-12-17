@@ -18,7 +18,14 @@
 /*.html
   Cache-Control: no-cache, must-revalidate
 
-# Cache static assets briefly; give image assets a longer cache lifetime.
+# Revalidate the shared footer shell so Cloudflare/browser caches cannot retain an older renderer.
+/assets/js/publishing-shell.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/css/mizpah-shared-footer.css
+  Cache-Control: no-cache, must-revalidate
+
+# Cache other static assets briefly; give image assets a longer cache lifetime.
 /assets/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 

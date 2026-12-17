@@ -1,4 +1,5 @@
 name: Deploy Mizpah Publishing to Cloudflare Pages (independent)
+# Re-triggered after deployment credentials were configured.
 
 on:
   push:

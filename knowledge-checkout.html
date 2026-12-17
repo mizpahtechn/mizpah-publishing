@@ -11,5 +11,5 @@ $('status').textContent='Verifying with the payment provider…';try{const r=awa
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('status').textContent='Signing in…';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('status').textContent=error.message;return;}session=data.session;$('login').classList.add('hidden');await verify();});
 db.auth.getSession().then(async({data})=>{session=data.session;await verify();});
 })();
-</script><script src="/assets/js/publishing-shell.js" defer></script>
+</script><script src="/assets/js/publishing-shell.js?v=20261217-09" defer></script>
 </body></html>

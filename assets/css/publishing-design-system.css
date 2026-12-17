@@ -193,3 +193,28 @@ button,.btn,.button,a.btn{touch-action:manipulation}
  .links a,header nav.links a{font-size:16px!important;min-height:48px}
  .pub-menu-toggle{font-size:16px!important}
 }
+
+
+/* Mizpah Publishing: preserve the complete artwork in Recommended for you book cards. */
+.recommendation-card .cover {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 3 / 4 !important;
+  padding: 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  background: #f0eee5 !important;
+}
+.recommendation-card .cover img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  filter: none !important;
+}

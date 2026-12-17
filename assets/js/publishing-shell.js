@@ -4,8 +4,8 @@
 const run=()=>{
   const path=(location.pathname.replace(/\/+$/,'')||'/index.html');
   const normalized=path==='/'?'/index.html':path;
-  const keepFooter=normalized==='/knowledge-library.html'||normalized==='/academy.html'||normalized==='/academy-course.html';
-  if(!keepFooter){document.querySelectorAll('footer').forEach(item=>item.remove());return;}
+  const keepLibraryFooter=normalized==='/knowledge-library.html';
+  if(keepLibraryFooter)return;
   const cssPath='/assets/css/mizpah-shared-footer.css?v=unified-footer-20261217-06';
   if(!document.querySelector('link[data-mizpah-shared-footer]')){
     const link=document.createElement('link');link.rel='stylesheet';link.href=cssPath;link.dataset.mizpahSharedFooter='true';document.head.append(link);

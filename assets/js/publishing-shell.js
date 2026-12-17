@@ -1,6 +1,8 @@
 (()=>{'use strict';
+// Shared footer repair: restore the complete canonical footer on every page.
+
 const run=()=>{
-  const cssPath='/assets/css/mizpah-shared-footer.css?v=unified-footer-20261217-04';
+  const cssPath='/assets/css/mizpah-shared-footer.css?v=unified-footer-20261217-05';
   if(!document.querySelector('link[data-mizpah-shared-footer]')){
     const link=document.createElement('link');link.rel='stylesheet';link.href=cssPath;link.dataset.mizpahSharedFooter='true';document.head.append(link);
   }

@@ -99,6 +99,31 @@ a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}.top{background:var(--g)
 @media(max-width:430px){.bookstore-feature.has-book{grid-template-columns:.8fr 1.2fr;gap:10px;padding:16px}.bookstore-feature .feature-cover{max-height:220px}.feature-info h2{font-size:18px!important}.feature-info p{font-size:11px}.grid{grid-template-columns:1fr}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><link rel="stylesheet" href="/assets/css/publishing-design-system.css">
 <link rel="stylesheet" href="/assets/css/mizpah-shared-footer.css?v=20261217-07">
+<style id="recommendation-cover-fit">
+/* Show each recommended publication's complete cover artwork without cropping. */
+.recommendation-card .cover{
+  width:100%;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:3/4!important;
+  padding:14px!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  background:#f0eee5!important;
+}
+.recommendation-card .cover img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  filter:none!important;
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>Healthy Chicks | Better Tomorrow</span><span><a href="tel:+2347068645654">+234 706 864 5654</a> · <a href="mailto:info@mizpahtechnology.com.ng">info@mizpahtechnology.com.ng</a></span></div></div>

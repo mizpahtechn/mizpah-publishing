@@ -114,10 +114,12 @@ a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}.top{background:var(--g)
 
 <script>
 (()=>{'use strict';
-const db=window.supabase.createClient('https://ouebgmhtyekqnyrkfrcp.supabase.co','sb_publishable_4PQqWYUXAi_ECtiSv063NA_G5G7IKDk');
-const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();let items=[];
+const $=id=>document.getElementById(id);
+const catalogue=$('catalogue'),status=$('status'),feature=$('bookstoreFeature');
+let items=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(n,c='NGN')=>new Intl.NumberFormat(c==='USD'?'en-US':'en-NG',{style:'currency',currency:c,maximumFractionDigits:2}).format(Number(n||0)/100);
+if($('year')) $('year').textContent=new Date().getFullYear();
 function render(){
  const q=$('search').value.trim().toLowerCase(),type=$('type').value,sort=$('sort').value;
  let rows=items.filter(p=>(type==='all'||p.product_type===type)&&(!q||[p.title,p.summary,p.description_markdown].join(' ').toLowerCase().includes(q)));
@@ -128,15 +130,49 @@ function render(){
   if(sort==='newest')return new Date(b.published_at||0)-new Date(a.published_at||0);
   return Number(Boolean(b.is_featured))-Number(Boolean(a.is_featured))||new Date(b.published_at||0)-new Date(a.published_at||0);
  });
- $('status').textContent=rows.length+' '+(rows.length===1?'title':'titles')+' found'+(q?' for “'+$('search').value.trim()+'”':'')+'.';
- $('catalogue').innerHTML=rows.length?rows.map(p=>'<article class="card card-'+esc(p.slug)+'">'+(p.is_featured?'<span class="featured-label">Featured title</span>':'')+'<div class="cover">'+(p.cover_image_url?'<img loading="lazy" src="'+esc(p.cover_image_url)+'" alt="Cover of '+esc(p.title)+'">':'<span aria-hidden="true">▤</span>')+'</div><div class="cardbody"><span class="tag">'+(p.product_type==='ebook'?'DIGITAL BOOK':'PRACTICAL RESOURCE')+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary||'A practical Mizpah Publishing resource designed to support learning and informed action.')+'</p><div class="price">'+(Number(p.price_minor)===0?'Free':money(p.price_minor,p.currency))+'</div><div class="card-actions"><a class="button" href="/knowledge-product.html?slug='+encodeURIComponent(p.slug)+'">View details &amp; buy</a></div><p class="access-note">'+(Number(p.price_minor)===0?'Free access':'Secure checkout · Added to your Mizpah account after purchase')+'</p></div></article>').join(''):'<div class="empty"><strong>No matching titles found.</strong><p>Try a different search or clear your filters to see all published books and guides.</p><button type="button" class="clear-filters" onclick="document.getElementById(\'search\').value=\'\';document.getElementById(\'type\').value=\'all\';document.getElementById(\'sort\').value=\'featured\';document.getElementById(\'search\').dispatchEvent(new Event(\'input\'))">Clear search and filters</button></div>';
+ status.textContent=rows.length+' '+(rows.length===1?'title':'titles')+' found'+(q?' for “'+$('search').value.trim()+'”':'')+'.';
+ catalogue.innerHTML=rows.length?rows.map(p=>'<article class="card card-'+esc(p.slug)+'">'+(p.is_featured?'<span class="featured-label">Featured title</span>':'')+'<div class="cover">'+(p.cover_image_url?'<img loading="lazy" src="'+esc(p.cover_image_url)+'" alt="Cover of '+esc(p.title)+'">':'<span aria-hidden="true">▤</span>')+'</div><div class="cardbody"><span class="tag">'+(p.product_type==='ebook'?'DIGITAL BOOK':'PRACTICAL RESOURCE')+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary||'A practical Mizpah Publishing resource designed to support learning and informed action.')+'</p><div class="price">'+(Number(p.price_minor)===0?'Free':money(p.price_minor,p.currency))+'</div><div class="card-actions"><a class="button" href="/knowledge-product.html?slug='+encodeURIComponent(p.slug)+'">View details &amp; buy</a></div><p class="access-note">'+(Number(p.price_minor)===0?'Free access':'Secure checkout · Added to your Mizpah account after purchase')+'</p></div></article>').join(''):'<div class="empty"><strong>No matching titles found.</strong><p>Try a different search or clear your filters to see all published books and guides.</p><button type="button" class="clear-filters" id="emptyClearFilters">Clear search and filters</button></div>';
+ const emptyClear=$('emptyClearFilters');
+ if(emptyClear) emptyClear.addEventListener('click',()=>{$('search').value='';$('type').value='all';$('sort').value='featured';render();});
+}
+function showFailure(message){
+ catalogue.innerHTML='<div class="empty"><strong>The catalogue could not be loaded.</strong><p>'+esc(message)+'</p><button type="button" class="clear-filters" id="retryCatalogue">Try again</button></div>';
+ status.textContent='Unable to load published titles.';
+ const retry=$('retryCatalogue');if(retry)retry.addEventListener('click',load);
 }
 async function load(){
- const {data,error}=await db.from('kc_digital_products').select('id,slug,title,product_type,summary,cover_image_url,price_minor,currency,description_markdown,external_url,is_featured,published_at').in('product_type',['ebook','downloadable_resource']).eq('status','published').order('is_featured',{ascending:false}).order('published_at',{ascending:false});
- if(error){$('catalogue').innerHTML='<div class="empty">The catalogue is temporarily unavailable. Please refresh this page or contact publication support.</div>';$('status').textContent='Unable to load published titles.';return;}
- items=data||[];render();const featured=items.find(p=>p.is_featured)||items[0];if(featured){const host=$('bookstoreFeature');host.classList.add('has-book');host.innerHTML=(featured.cover_image_url?'<img class="feature-cover" src="'+esc(featured.cover_image_url)+'" alt="Cover of '+esc(featured.title)+'">':'<div class="feature-placeholder"><span class="feature-mark">M</span></div>')+'<div class="feature-info"><small>Featured publication</small><h2>'+esc(featured.title)+'</h2><p>'+esc(featured.summary||'A practical guide from Mizpah Publishing.')+'</p><a href="/knowledge-product.html?slug='+encodeURIComponent(featured.slug)+'">Explore this book →</a></div>';}
+ catalogue.innerHTML='<div class="empty">Loading published books and guides…</div>';
+ status.textContent='Connecting to the publication catalogue…';
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){
+  showFailure('The catalogue service did not initialise. Please refresh the page in a moment.');
+  return;
+ }
+ try{
+  const db=window.supabase.createClient('https://ouebgmhtyekqnyrkfrcp.supabase.co','sb_publishable_4PQqWYUXAi_ECtiSv063NA_G5G7IKDk',{db:{retry:false}});
+  let request=db.from('kc_digital_products').select('id,slug,title,product_type,summary,cover_image_url,price_minor,currency,description_markdown,external_url,is_featured,published_at').in('product_type',['ebook','downloadable_resource']).eq('status','published').order('is_featured',{ascending:false}).order('published_at',{ascending:false});
+  let result;
+  if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'){
+   result=await request.abortSignal(AbortSignal.timeout(12000));
+  }else{
+   result=await Promise.race([request,new Promise((_,reject)=>setTimeout(()=>reject(new Error('The catalogue request timed out after 12 seconds.')),12000))]);
+  }
+  if(result.error)throw result.error;
+  items=result.data||[];
+  render();
+  const featured=items.find(p=>p.is_featured)||items[0];
+  if(featured){
+   feature.classList.add('has-book');
+   feature.innerHTML=(featured.cover_image_url?'<img class="feature-cover" src="'+esc(featured.cover_image_url)+'" alt="Cover of '+esc(featured.title)+'">':'<div class="feature-placeholder"><span class="feature-mark">M</span></div>')+'<div class="feature-info"><small>Featured publication</small><h2>'+esc(featured.title)+'</h2><p>'+esc(featured.summary||'A practical guide from Mizpah Publishing.')+'</p><a href="/knowledge-product.html?slug='+encodeURIComponent(featured.slug)+'">Explore this book →</a></div>';
+  }
+ }catch(error){
+  console.error('Mizpah catalogue load failed:',error);
+  const timedOut=error&&(/timeout|timed out|abort/i.test(String(error.message||error)));
+  showFailure(timedOut?'The catalogue service took too long to respond. Please try again.':'A connection or permission error prevented the published titles from loading. Please try again shortly.');
+ }
 }
-$('search').addEventListener('input',render);$('type').addEventListener('change',render);$('sort').addEventListener('change',render);
+$('search').addEventListener('input',render);
+$('type').addEventListener('change',render);
+$('sort').addEventListener('change',render);
 $('clearFilters').addEventListener('click',()=>{$('search').value='';$('type').value='all';$('sort').value='featured';render();});
 load();
 })();

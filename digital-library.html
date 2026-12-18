@@ -101,13 +101,14 @@ a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}.top{background:var(--g)
 <link rel="stylesheet" href="/assets/css/mizpah-shared-footer.css?v=20261217-07">
 <style id="recommendation-cover-fit">
 /* Show each recommended publication's complete cover artwork without cropping. */
+/* Keep the complete front cover visible at its natural proportions. */
 .recommendation-card .cover{
-  width:100%;
+  width:100%!important;
   height:auto!important;
   min-height:0!important;
   max-height:none!important;
-  aspect-ratio:3/4!important;
-  padding:14px!important;
+  aspect-ratio:2/3!important;
+  padding:10px!important;
   display:grid!important;
   place-items:center!important;
   overflow:hidden!important;
@@ -115,8 +116,8 @@ a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}.top{background:var(--g)
 }
 .recommendation-card .cover img{
   display:block!important;
-  width:100%!important;
-  height:100%!important;
+  width:auto!important;
+  height:auto!important;
   max-width:100%!important;
   max-height:100%!important;
   object-fit:contain!important;

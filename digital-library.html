@@ -100,28 +100,36 @@ a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}.top{background:var(--g)
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><link rel="stylesheet" href="/assets/css/publishing-design-system.css">
 <link rel="stylesheet" href="/assets/css/mizpah-shared-footer.css?v=20261217-07">
 <style id="recommendation-cover-fit">
-/* Show each recommended publication's complete cover artwork without cropping. */
-/* Keep the complete front cover visible at its natural proportions. */
-.recommendation-card .cover{
+/* Expand recommendation cover frames to the full available book-display area.
+   Keep the whole cover visible: no crop, stretch or decorative inset. */
+[data-kc-recommendations] .recommendation-card{
+  width:100%!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+[data-kc-recommendations] .recommendation-card .cover{
+  display:block!important;
+  position:relative!important;
   width:100%!important;
   height:auto!important;
   min-height:0!important;
   max-height:none!important;
   aspect-ratio:2/3!important;
-  padding:10px!important;
-  display:grid!important;
-  place-items:center!important;
+  padding:0!important;
+  margin:0!important;
   overflow:hidden!important;
   background:#f0eee5!important;
 }
-.recommendation-card .cover img{
+[data-kc-recommendations] .recommendation-card .cover img{
   display:block!important;
-  width:auto!important;
-  height:auto!important;
-  max-width:100%!important;
-  max-height:100%!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
   object-fit:contain!important;
   object-position:center center!important;
+  margin:0!important;
   filter:none!important;
 }
 </style>

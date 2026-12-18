@@ -195,14 +195,14 @@ button,.btn,.button,a.btn{touch-action:manipulation}
 }
 
 
-/* Mizpah Publishing: preserve the complete artwork in Recommended for you book cards. */
+/* Mizpah Publishing: show full book cover artwork at natural proportions. */
 .recommendation-card .cover {
   width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  aspect-ratio: 3 / 4 !important;
-  padding: 14px !important;
+  aspect-ratio: 2 / 3 !important;
+  padding: 10px !important;
   display: grid !important;
   place-items: center !important;
   overflow: hidden !important;
@@ -210,8 +210,8 @@ button,.btn,.button,a.btn{touch-action:manipulation}
 }
 .recommendation-card .cover img {
   display: block !important;
-  width: 100% !important;
-  height: 100% !important;
+  width: auto !important;
+  height: auto !important;
   max-width: 100% !important;
   max-height: 100% !important;
   object-fit: contain !important;

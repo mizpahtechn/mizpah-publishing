@@ -36,11 +36,11 @@ async function load(){
  const slug=new URLSearchParams(location.search).get('slug');
  if(!slug){$('title').textContent='Resource not found';$('description').textContent='No resource was specified.';return;}
  // Start session restoration alongside the public product lookup. Resource copy must not wait for auth.
- sessionPromise=getDb().then(client=>client.auth.getSession()).then(({data})=>{session=data.session;return session;}).catch(()=>{session=null;return null;});
+ sessionPromise=Promise.resolve(null);
  let productResponse;
  let productPayload;
  try {
-   productResponse=await fetch(ENDPOINT+'/product?slug='+encodeURIComponent(slug),{headers:{'Accept':'application/json','apikey':KEY},cache:'no-store'});
+   productResponse=await fetch(ENDPOINT+'/product?slug='+encodeURIComponent(slug),{headers:{'Accept':'application/json'},cache:'no-store'});
    productPayload=await productResponse.json();
  } catch (_) {
    $('title').textContent='Book details temporarily unavailable';
@@ -99,6 +99,8 @@ async function load(){
  // Secondary content is deliberately loaded after the About Resource text is visible.
  if(data.product_type==='course')loadCourseDetails(data).catch(()=>{});
  if(!data.external_url){
+   // Load the optional sign-in SDK only after the public book details are rendered.
+   sessionPromise=getDb().then(client=>client.auth.getSession()).then(({data:authData})=>{session=authData.session;return session;}).catch(()=>{session=null;return null;});
    sessionPromise.then(()=>refreshProductAccess()).catch(()=>{});
  }
  loadRecommendations();

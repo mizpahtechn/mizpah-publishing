@@ -40,7 +40,7 @@ async function load(){
  let productResponse;
  let productPayload;
  try {
-   productResponse=await fetch(ENDPOINT+'/product?slug='+encodeURIComponent(slug),{headers:{'Accept':'application/json'},cache:'no-store'});
+   productResponse=await fetch(ENDPOINT+'/product?slug='+encodeURIComponent(slug),{headers:{'Accept':'application/json','apikey':KEY},cache:'no-store'});
    productPayload=await productResponse.json();
  } catch (_) {
    $('title').textContent='Book details temporarily unavailable';

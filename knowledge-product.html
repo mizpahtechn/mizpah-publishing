@@ -89,7 +89,7 @@ async function load(){
    cover.alt=(data.title||'Book')+' — complete book cover';
    cover.onload=()=>cover.classList.remove('hidden');
    cover.onerror=()=>{cover.classList.add('hidden');$('coverError').textContent='The cover image is temporarily unavailable.';};
-   cover.src=/^https?:\\/\\//i.test(data.cover_image_url)?data.cover_image_url:(location.origin+'/'+String(data.cover_image_url).replace(/^\\/+/,'')); 
+   cover.src=/^https?:\/\//i.test(data.cover_image_url)?data.cover_image_url:(location.origin+'/'+String(data.cover_image_url).replace(/^\/+/,'')); 
    $('coverError').textContent='';
  } else {
    $('coverError').textContent='Cover image not available yet.';

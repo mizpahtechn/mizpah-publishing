@@ -54,22 +54,42 @@ async function load(){
  }
  const data=productPayload.product;
  product=data;
- addProductStructuredData(data);
- document.title=(data.seo_title||data.title)+' | Mizpah Technology';
- document.querySelector('meta[name=description]').content=data.seo_description||data.summary||'Explore a Mizpah Technology digital resource or online course.';
- $('canonical').href=location.origin+location.pathname+'?slug='+encodeURIComponent(data.slug);
- $('title').textContent=data.title;
+
+ // Render the core book information first. Optional enhancements must never
+ // prevent the title, description or price from appearing.
+ $('title').textContent=data.title||'Mizpah digital resource';
  $('summary').textContent=data.summary||'';
  $('type').textContent=data.product_type==='course'?'Mizpah Academy course':data.product_type==='ebook'?'Digital e-book':'Downloadable resource';
  $('description').textContent=data.description_markdown||data.summary||'Description coming soon.';
- $('price').textContent=Number(data.price_minor)===0?'Free':money(data.price_minor,data.currency);
- if(data.currency==='USD'){$('opayOption').disabled=true;$('provider').value='paystack';$('purchaseStatus').textContent='USD purchases are processed through Paystack only. USD checkout depends on merchant account activation.';}
- if(data.cover_image_url){
-   const cover=$('cover');
-   cover.alt=data.title+' — complete book cover';
+ try {
+   $('price').textContent=Number(data.price_minor)===0?'Free':money(data.price_minor,data.currency||'NGN');
+ } catch(priceError) {
+   console.error('Book price formatting failed:',priceError);
+   $('price').textContent='Price available at checkout';
+ }
+ if(data.currency==='USD'){
+   $('opayOption').disabled=true;
+   $('provider').value='paystack';
+   $('purchaseStatus').textContent='USD purchases are processed through Paystack only. USD checkout depends on merchant account activation.';
+ }
+ // SEO metadata is helpful but non-critical to the visible product.
+ try {
+   addProductStructuredData(data);
+   document.title=(data.seo_title||data.title)+' | Mizpah Technology';
+   const metaDescription=document.querySelector('meta[name="description"]');
+   if(metaDescription) metaDescription.content=data.seo_description||data.summary||'Explore a Mizpah Technology digital resource or online course.';
+   const canonical=$('canonical');
+   if(canonical) canonical.href=location.origin+location.pathname+'?slug='+encodeURIComponent(data.slug||slug);
+ } catch(metadataError) {
+   console.warn('Optional book metadata could not be updated:',metadataError);
+ }
+ // A missing image must not interrupt the book details.
+ const cover=$('cover');
+ if(data.cover_image_url && cover){
+   cover.alt=(data.title||'Book')+' — complete book cover';
    cover.onload=()=>cover.classList.remove('hidden');
    cover.onerror=()=>{cover.classList.add('hidden');$('coverError').textContent='The cover image is temporarily unavailable.';};
-   cover.src=new URL(data.cover_image_url,location.origin).href;
+   cover.src=/^https?:\\/\\//i.test(data.cover_image_url)?data.cover_image_url:(location.origin+'/'+String(data.cover_image_url).replace(/^\\/+/,'')); 
    $('coverError').textContent='';
  } else {
    $('coverError').textContent='Cover image not available yet.';

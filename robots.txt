@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://publishing.mizpahtechnology.com.ng/sitemap.xml
